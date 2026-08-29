@@ -1,191 +1,877 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>Hemanth Chowdary | AI/ML Engineer</title>
-<link rel="stylesheet" href="style.css">
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemanth Chowdary — AI & Full-Stack Engineer</title>
+  <meta name="description" content="Gurram Hemanth Srinivas Chowdary. CS student at VIT Vellore specializing in AI/ML, full-stack engineering, and LLM systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #07090f;
+      --bg2:      #0b0e17;
+      --surface:  #0f1420;
+      --card:     #131926;
+      --border:   #1c2537;
+      --border2:  #253044;
+      --blue:     #3b6ff0;
+      --blue-lt:  #6b9cf8;
+      --green:    #22c55e;
+      --green-lt: #86efac;
+      --amber:    #f59e0b;
+      --text:     #dde3ed;
+      --muted:    #7d8fa3;
+      --muted2:   #50617a;
+      --mono:     'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
 
+    /* ── DOT GRID ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(circle, #1e2d44 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: .3;
+    }
+    body > * { position: relative; z-index: 1; }
+
+    /* ── AMBIENT GRADIENT ORBS ── */
+    .bg-orbs {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: .12;
+    }
+    .orb-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, #3b6ff0, transparent 70%);
+      top: -200px; left: -150px;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #6d28d9, transparent 70%);
+      top: 30%; right: -100px;
+    }
+    .orb-3 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #0e4f7a, transparent 70%);
+      bottom: 0; left: 30%;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(7,9,15,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: .92rem; font-weight: 500;
+      color: var(--text); letter-spacing: -.02em;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a {
+      font-size: .83rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-hire {
+      font-size: .8rem; font-weight: 600;
+      padding: .45rem 1.1rem; border-radius: 6px;
+      background: var(--blue); color: #fff;
+      text-decoration: none; transition: background .15s, transform .15s;
+    }
+    .nav-hire:hover { background: #2f5fd0; transform: translateY(-1px); }
+
+    /* ── LAYOUT ── */
+    section { padding: 96px 2rem; }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: var(--mono); font-size: .72rem; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: .6rem;
+    }
+    h2 {
+      font-size: 1.9rem; font-weight: 800;
+      letter-spacing: -.03em; margin-bottom: 2.5rem;
+      color: var(--text);
+    }
+    .alt { background: var(--bg2); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 2rem 80px;
+    }
+    .hero-inner { max-width: 760px; }
+    .hero-status {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 1px solid var(--border2); border-radius: 5px;
+      padding: .3rem .8rem; margin-bottom: 2rem;
+      font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    }
+    .hero-status .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.2);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+      50%      { box-shadow: 0 0 0 6px rgba(34,197,94,.05); }
+    }
+    .hero-name {
+      font-size: clamp(2.6rem,5.5vw,4rem);
+      font-weight: 800; letter-spacing: -.04em; line-height: 1.05;
+      color: #fff; margin-bottom: .5rem;
+    }
+    .hero-title {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 500; color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .hero-title strong { color: var(--blue-lt); font-weight: 600; }
+    .hero-bio {
+      font-size: .95rem; color: var(--muted); max-width: 560px;
+      line-height: 1.8; margin-bottom: 2.25rem;
+    }
+    .hero-bio b { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn-solid {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .65rem 1.4rem; border-radius: 7px;
+      font-size: .85rem; font-weight: 600;
+      background: var(--blue); color: #fff;
+      text-decoration: none; transition: all .15s; border: none;
+    }
+    .btn-solid:hover { background: #2f5fd0; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .65rem 1.4rem; border-radius: 7px;
+      font-size: .85rem; font-weight: 600;
+      background: transparent;
+      border: 1px solid var(--border2); color: var(--text);
+      text-decoration: none; transition: all .15s;
+    }
+    .btn-ghost:hover { border-color: var(--blue-lt); color: var(--blue-lt); }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+    }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .78rem; color: var(--muted); text-decoration: none;
+      padding: .35rem .8rem; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: border-color .15s, color .15s;
+    }
+    .meta-pill:hover { border-color: var(--blue-lt); color: var(--text); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start;
+    }
+    .about-body p { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .about-body p b { color: var(--text); font-weight: 600; }
+    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .kv {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .kv-val {
+      font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em;
+      line-height: 1; margin-bottom: .3rem;
+    }
+    .kv-val.b { color: var(--blue-lt); }
+    .kv-val.g { color: var(--green); }
+    .kv-val.a { color: var(--amber); }
+    .kv-val.w { color: #fff; }
+    .kv-label { font-size: .72rem; color: var(--muted2); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    .skill-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden;
+    }
+    @media (max-width: 860px) {
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .skill-grid { grid-template-columns: 1fr; }
+    }
+    .skill-cell {
+      background: var(--bg2); padding: 1.5rem;
+      transition: background .15s;
+    }
+    .skill-cell:hover { background: var(--surface); }
+    .skill-cell-head {
+      display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem;
+    }
+    .skill-ico {
+      font-family: var(--mono); font-size: .65rem; font-weight: 600;
+      color: var(--blue); background: rgba(59,111,240,.1);
+      border: 1px solid rgba(59,111,240,.2); border-radius: 4px;
+      padding: .2rem .45rem; letter-spacing: .04em;
+    }
+    .skill-cell-name { font-size: .82rem; font-weight: 700; color: var(--text); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .pill {
+      font-size: .72rem; color: var(--muted);
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border2); border-radius: 4px;
+      padding: .22rem .6rem; transition: all .15s;
+    }
+    .pill:hover { color: var(--text); border-color: var(--blue-lt); }
+
+    /* ── EXPERIENCE ── */
+    .exp-item {
+      display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem;
+      padding: 2rem 0; border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta { padding-top: .15rem; }
+    .exp-period {
+      font-family: var(--mono); font-size: .72rem; color: var(--muted2);
+      margin-bottom: .5rem;
+    }
+    .exp-company {
+      font-size: .82rem; font-weight: 700; color: var(--blue-lt);
+      margin-bottom: .25rem;
+    }
+    .exp-location { font-size: .75rem; color: var(--muted2); }
+    .exp-role-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
+    .exp-points { list-style: none; }
+    .exp-points li {
+      font-size: .875rem; color: var(--muted); margin-bottom: .65rem;
+      padding-left: 1rem; position: relative; line-height: 1.65;
+    }
+    .exp-points li::before {
+      content: '–'; position: absolute; left: 0; color: var(--blue); font-weight: 700;
+    }
+    .exp-creds { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+    .cred-tag {
+      font-family: var(--mono); font-size: .7rem; color: var(--green);
+      border: 1px solid rgba(34,197,94,.25); border-radius: 4px;
+      padding: .22rem .55rem; text-decoration: none; transition: all .15s;
+    }
+    .cred-tag:hover { background: rgba(34,197,94,.07); }
+
+    /* ── PROJECTS ── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .proj-card {
+      background: var(--bg2); padding: 1.75rem;
+      display: flex; flex-direction: column; gap: 0;
+      transition: background .15s; position: relative;
+    }
+    .proj-card:hover { background: var(--surface); }
+    .proj-card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .proj-lang {
+      font-family: var(--mono); font-size: .65rem; font-weight: 600;
+      color: var(--muted2); background: var(--card);
+      border: 1px solid var(--border); border-radius: 4px; padding: .18rem .5rem;
+    }
+    .proj-gh-link {
+      display: flex; align-items: center; gap: .3rem;
+      font-size: .75rem; font-weight: 600; color: var(--muted);
+      text-decoration: none; transition: color .15s;
+    }
+    .proj-gh-link:hover { color: var(--blue-lt); }
+    .proj-name {
+      font-size: 1rem; font-weight: 700; color: #fff;
+      margin-bottom: .5rem; letter-spacing: -.01em;
+    }
+    .proj-type {
+      font-family: var(--mono); font-size: .67rem; font-weight: 500;
+      color: var(--green); margin-bottom: .75rem;
+    }
+    .proj-desc {
+      font-size: .835rem; color: var(--muted); line-height: 1.7;
+      flex: 1; margin-bottom: 1.1rem;
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .ptag {
+      font-size: .68rem; color: rgba(107,156,248,.9);
+      background: rgba(59,111,240,.08);
+      border: 1px solid rgba(59,111,240,.18);
+      border-radius: 3px; padding: .16rem .45rem;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .cert-list { display: flex; flex-direction: column; }
+    .cert-row {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--border);
+    }
+    .cert-row:last-child { border-bottom: none; }
+    .cert-num {
+      font-family: var(--mono); font-size: .7rem; color: var(--muted2);
+      width: 24px; flex-shrink: 0;
+    }
+    .cert-ico {
+      width: 44px; height: 44px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .ci-g { background: rgba(234,67,53,.08); border: 1px solid rgba(234,67,53,.15); }
+    .ci-o { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.15); }
+    .ci-j { background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.15); }
+    .cert-body { flex: 1; }
+    .cert-name { font-size: .9rem; font-weight: 700; color: var(--text); }
+    .cert-issuer { font-size: .77rem; color: var(--muted2); margin-top: .15rem; }
+    .cert-right { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+    .cert-date {
+      font-family: var(--mono); font-size: .68rem; color: var(--muted2);
+    }
+    .cert-verify {
+      font-family: var(--mono); font-size: .68rem; color: var(--green);
+      text-decoration: none; border: 1px solid rgba(34,197,94,.2);
+      border-radius: 4px; padding: .18rem .5rem; transition: all .15s;
+    }
+    .cert-verify:hover { background: rgba(34,197,94,.07); }
+
+    /* ── CONTACT ── */
+    .contact-top {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start; margin-bottom: 2.5rem;
+    }
+    .contact-lead h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: .75rem; letter-spacing: -.02em; }
+    .contact-lead p { font-size: .88rem; color: var(--muted); line-height: 1.8; margin-bottom: 0; }
+    .contact-items { display: flex; flex-direction: column; gap: .6rem; }
+    .ci {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      text-decoration: none; color: var(--text);
+      transition: border-color .15s, background .15s;
+    }
+    .ci:hover { border-color: var(--blue-lt); background: rgba(59,111,240,.04); }
+    .ci-icon {
+      width: 34px; height: 34px; border-radius: 7px;
+      background: rgba(59,111,240,.08); border: 1px solid rgba(59,111,240,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; flex-shrink: 0;
+    }
+    .ci-l { font-size: .68rem; color: var(--muted2); }
+    .ci-v { font-size: .84rem; font-weight: 600; }
+    .avail-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .avail-label { font-size: .72rem; color: var(--muted2); font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+    .avail-chip {
+      font-size: .73rem; font-weight: 600; border-radius: 4px;
+      padding: .28rem .7rem; border: 1px solid;
+    }
+    .chip-b { color: var(--blue-lt); border-color: rgba(107,156,248,.3); background: rgba(59,111,240,.07); }
+    .chip-g { color: var(--green); border-color: rgba(34,197,94,.3); background: rgba(34,197,94,.07); }
+    .chip-a { color: var(--amber); border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.07); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: .77rem; color: var(--muted2); }
+    .footer-links { display: flex; gap: 1.25rem; }
+    .footer-links a { font-size: .77rem; color: var(--muted2); text-decoration: none; transition: color .15s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── REVEAL ── */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .rv.on { opacity: 1; transform: none; }
+    .rv.d1 { transition-delay: .08s; }
+    .rv.d2 { transition-delay: .16s; }
+    .rv.d3 { transition-delay: .24s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .about-grid, .exp-item, .contact-top { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      h2 { font-size: 1.5rem; }
+      .hero-name { font-size: 2.2rem; }
+    }
+  </style>
+</head>
 <body>
 
-<header>
-<h1>Gurram Hemanth Srinivas Chowdary</h1>
-<p>AI/ML Developer | Cybersecurity | Computer Vision</p>
-
-<div>
-<a href="https://github.com/Hemanth07-70">GitHub</a>
-<a href="https://linkedin.com">LinkedIn</a>
+<!-- BACKGROUND -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
 </div>
 
-</header>
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">hemanth<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-<section>
-
-<h2>About Me</h2>
-
-<p>
-I am a Computer Science student at Vellore Institute of Technology specializing in Artificial Intelligence and Machine Learning.
-I focus on building intelligent systems involving cybersecurity, computer vision, and AI automation.
-My work includes real-time monitoring systems, AI based vulnerability detection, and offline AI assistants.
-</p>
-
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-status">
+        <span class="dot"></span>
+        Available for internships &amp; full-time roles
+      </div>
+      <h1 class="hero-name">Gurram Hemanth<br>Srinivas Chowdary</h1>
+      <p class="hero-title">
+        AI/ML Engineer &nbsp;·&nbsp; <strong>Full-Stack Developer</strong> &nbsp;·&nbsp; LLM &amp; RAG Systems
+      </p>
+      <p class="hero-bio">
+        B.Tech CS &amp; Engineering (AI/ML) student at <b>VIT Vellore</b>.
+        I build production-ready full-stack applications, LLM-powered platforms,
+        and enterprise backend systems. Previously at <b>CopterCode, IIT Madras Research Park</b>.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/Hemanth07-70" class="btn-solid" target="_blank">
+          ↗ GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/hemanth-srinivas-chowdary-7b7ab728a" class="btn-ghost" target="_blank">
+          LinkedIn
+        </a>
+        <a href="#contact" class="btn-ghost">Contact</a>
+      </div>
+      <div class="hero-meta">
+        <a href="mailto:ghemanth2005@gmail.com" class="meta-pill">✉ ghemanth2005@gmail.com</a>
+        <a href="tel:+919063986907" class="meta-pill">✆ +91 9063986907</a>
+        <span class="meta-pill">📍 VIT Vellore</span>
+        <span class="meta-pill">🎓 CGPA 8.25 / 10</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-
-<h2>Technical Skills</h2>
-
-<h3>Programming</h3>
-<p>Python, JavaScript, C++, Java</p>
-
-<h3>AI/ML</h3>
-<p>Machine Learning, Deep Learning, NLP, Computer Vision</p>
-
-<h3>Frameworks</h3>
-<p>React, Flask, TensorFlow, Scikit-learn</p>
-
-<h3>Tools</h3>
-<p>Git, Docker, Linux, Firebase, MongoDB</p>
-
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <p class="section-eyebrow">About</p>
+    <div class="about-grid">
+      <div class="about-body rv">
+        <h2 style="margin-bottom:1.25rem">Building software<br>that ships.</h2>
+        <p>
+          I'm a second-year <b>CS &amp; Engineering (AI/ML)</b> student at VIT Vellore, with
+          hands-on industry experience at <b>CopterCode, IIT Madras Research Park</b> — one of
+          India's premier deep-tech incubators.
+        </p>
+        <p>
+          My work sits at the intersection of <b>backend engineering</b> and <b>applied AI</b>.
+          I design scalable REST services with Spring Boot and FastAPI, implement secure
+          authentication systems, and build LLM microservices with RAG pipelines using
+          Ollama, LangChain, and vector databases.
+        </p>
+        <p>
+          I've shipped enterprise-grade features — classroom management, live sessions,
+          RBAC auth, and multi-modal AI assistants — across real production codebases,
+          not just side projects.
+        </p>
+      </div>
+      <div class="kv-grid rv d2">
+        <div class="kv">
+          <div class="kv-val b">8.25</div>
+          <div class="kv-label">CGPA / 10.0</div>
+        </div>
+        <div class="kv">
+          <div class="kv-val g">6+</div>
+          <div class="kv-label">Projects shipped</div>
+        </div>
+        <div class="kv">
+          <div class="kv-val a">3</div>
+          <div class="kv-label">Certifications</div>
+        </div>
+        <div class="kv">
+          <div class="kv-val w" style="font-size:1.2rem;letter-spacing:-.02em">IIT MRP</div>
+          <div class="kv-label">Internship venue</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-
-<h2>Projects</h2>
-
-<div class="project">
-
-<h3>AI WiFi Vulnerability Monitor</h3>
-
-<p>
-AI powered cybersecurity tool that analyzes WiFi network packets and detects vulnerabilities using machine learning.
-The system captures network traffic using Scapy and performs threat detection using a trained ML model.
-</p>
-
-<p><b>Tech:</b> Python, Scapy, Machine Learning, Flask</p>
-
-<a href="https://github.com/Hemanth07-70/ai-wifi-vuln-monitor">View Project</a>
-
-</div>
-
-<div class="project">
-
-<h3>Hand Gesture Distress Detection System</h3>
-
-<p>
-Computer vision system designed to detect distress hand gestures from live video feeds.
-The project aims to assist in emergency situations by recognizing specific hand signals and triggering alerts.
-</p>
-
-<p><b>Tech:</b> Python, OpenCV, Machine Learning</p>
-
-<a href="https://github.com/Hemanth07-70/hand-gesture-system">View Project</a>
-
-</div>
-
-<div class="project">
-
-<h3>Offline Vision Assistant</h3>
-
-<p>
-An AI powered assistant that works completely offline using computer vision and local AI models.
-The assistant can process visual inputs and respond without requiring internet connectivity.
-</p>
-
-<p><b>Tech:</b> JavaScript, AI models, Computer Vision</p>
-
-<a href="https://github.com/Hemanth07-70/offline-vision-assistant">View Project</a>
-
-</div>
-
-<div class="project">
-
-<h3>Recipe Finder Platform</h3>
-
-<p>
-A web platform where users can search and discover recipes in one place.
-The application integrates external APIs to fetch recipe data and display meal suggestions.
-</p>
-
-<p><b>Tech:</b> HTML, JavaScript, APIs</p>
-
-<a href="https://github.com/Hemanth07-70/recipefinder">View Project</a>
-
-</div>
-
-<div class="project">
-
-<h3>Semantic Search System</h3>
-
-<p>
-AI powered semantic search engine that understands query meaning rather than just keywords.
-Uses vector embeddings to return more relevant results.
-</p>
-
-<p><b>Tech:</b> Python, NLP, Machine Learning</p>
-
-<a href="https://github.com/Hemanth07-70/sematic-search-system">View Project</a>
-
-</div>
-
-<div class="project">
-
-<h3>AI Monitoring System</h3>
-
-<p>
-An AI based monitoring system designed to analyze visual or data inputs and detect abnormal behavior or events.
-The system can be applied for surveillance and smart monitoring applications.
-</p>
-
-<p><b>Tech:</b> Python, AI, Monitoring Systems</p>
-
-<a href="https://github.com/Hemanth07-70/ai-monitoring-system">View Project</a>
-
-</div>
-
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="section-eyebrow">Skills</p>
+    <h2>Tech Stack</h2>
+    <div class="skill-grid rv">
+      <div class="skill-cell">
+        <div class="skill-cell-head">
+          <span class="skill-ico">LANG</span>
+          <span class="skill-cell-name">Languages</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Java</span><span class="pill">Python</span>
+          <span class="pill">C</span><span class="pill">C++</span><span class="pill">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-head">
+          <span class="skill-ico">BE</span>
+          <span class="skill-cell-name">Backend</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Spring Boot</span><span class="pill">FastAPI</span>
+          <span class="pill">REST APIs</span><span class="pill">JWT</span>
+          <span class="pill">Spring Security</span><span class="pill">Swagger</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-head">
+          <span class="skill-ico">FE</span>
+          <span class="skill-cell-name">Frontend</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill">React.js</span><span class="pill">HTML5</span><span class="pill">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-head">
+          <span class="skill-ico">DB</span>
+          <span class="skill-cell-name">Databases</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill">PostgreSQL</span><span class="pill">MySQL</span>
+          <span class="pill">MongoDB</span><span class="pill">SQL Plus</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-head">
+          <span class="skill-ico">AI</span>
+          <span class="skill-cell-name">AI / ML</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill">LLMs</span><span class="pill">RAG</span>
+          <span class="pill">LangChain</span><span class="pill">LangGraph</span>
+          <span class="pill">FAISS</span><span class="pill">Ollama</span>
+          <span class="pill">Sentence-Transformers</span>
+          <span class="pill">Computer Vision</span><span class="pill">Deep Learning</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-cell-head">
+          <span class="skill-ico">OPS</span>
+          <span class="skill-cell-name">DevOps &amp; Tools</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Docker</span><span class="pill">Kubernetes</span>
+          <span class="pill">Docker Compose</span><span class="pill">Git</span>
+          <span class="pill">Linux</span><span class="pill">CI/CD</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-
-<h2>Education</h2>
-
-<p>
-B.Tech Computer Science Engineering (AI & ML)  
-Vellore Institute of Technology  
-CGPA: 8.2
-</p>
-
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <p class="section-eyebrow">Experience</p>
+    <h2>Work History</h2>
+    <div class="rv">
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">2024 – 2025</div>
+          <div class="exp-company">CopterCode</div>
+          <div class="exp-location">IIT Madras Research Park</div>
+        </div>
+        <div>
+          <div class="exp-role-title">Software Developer Intern</div>
+          <ul class="exp-points">
+            <li>Engineered backend modules for an enterprise Learning Management System using Spring Boot and PostgreSQL, enabling scalable, multi-tenant course delivery.</li>
+            <li>Designed and implemented RESTful APIs, optimized relational database schemas, and built authentication with role-based access control (RBAC).</li>
+            <li>Collaborated with cross-functional engineering teams on scalable backend architecture and feature development across the full development lifecycle.</li>
+          </ul>
+          <div class="exp-creds">
+            <a href="https://coptercode.co.in/verify?id=f019d6ab-d695-43c9-a461-c40eed98039f" class="cred-tag" target="_blank">↗ Experience Letter</a>
+            <a href="https://coptercode.co.in/verify?id=fb1c96fe-1b70-4f04-b2b9-104e0a7116ee" class="cred-tag" target="_blank">↗ Internship Certificate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <p class="section-eyebrow">Projects</p>
+    <h2>Selected Work</h2>
+    <div class="proj-grid">
 
-<h2>Certification</h2>
+      <div class="proj-card rv">
+        <div class="proj-card-top">
+          <span class="proj-lang">Java · Python</span>
+          <a href="https://github.com/Hemanth07-70/MemoraAI" class="proj-gh-link" target="_blank">↗ GitHub</a>
+        </div>
+        <div class="proj-name">MemoraAI</div>
+        <div class="proj-type">Full-Stack · AI/ML · Microservices</div>
+        <p class="proj-desc">
+          Multimodal AI learning platform that ingests PDFs, images, and notes to generate
+          personalized quizzes and adaptive study plans. Spring Boot 3 + React frontend,
+          FastAPI AI microservice with Ollama/Llama 3 for local RAG and semantic search.
+          One-command deployment via Docker Compose.
+        </p>
+        <div class="proj-tags">
+          <span class="ptag">Spring Boot 3</span><span class="ptag">React</span>
+          <span class="ptag">FastAPI</span><span class="ptag">PostgreSQL</span>
+          <span class="ptag">Ollama</span><span class="ptag">RAG</span>
+          <span class="ptag">Docker Compose</span><span class="ptag">JWT</span>
+        </div>
+      </div>
 
-<p>
-Oracle Cloud Infrastructure – Generative AI Professional
-</p>
+      <div class="proj-card rv d1">
+        <div class="proj-card-top">
+          <span class="proj-lang">Python · Next.js</span>
+          <a href="https://github.com/Hemanth07-70/TradeLens-AI" class="proj-gh-link" target="_blank">↗ GitHub</a>
+        </div>
+        <div class="proj-name">TradeLens AI</div>
+        <div class="proj-type">Enterprise · Investment Research Platform</div>
+        <p class="proj-desc">
+          Enterprise AI-powered investment research platform with LangGraph orchestration,
+          multi-agent analysis, live market data, news &amp; fundamentals, portfolio analytics,
+          stock screening, and explainable AI insights. FastAPI backend, Next.js frontend,
+          PostgreSQL, Redis, Docker.
+        </p>
+        <div class="proj-tags">
+          <span class="ptag">FastAPI</span><span class="ptag">Next.js</span>
+          <span class="ptag">LangGraph</span><span class="ptag">PostgreSQL</span>
+          <span class="ptag">Redis</span><span class="ptag">Docker</span>
+          <span class="ptag">yfinance</span>
+        </div>
+      </div>
 
+      <div class="proj-card rv d2">
+        <div class="proj-card-top">
+          <span class="proj-lang">TypeScript · Java</span>
+          <a href="https://github.com/Hemanth07-70/LMS-Learning-Management-System-" class="proj-gh-link" target="_blank">↗ GitHub</a>
+        </div>
+        <div class="proj-name">AI-Powered LMS</div>
+        <div class="proj-type">Enterprise · Real-time · Production</div>
+        <p class="proj-desc">
+          Enterprise-grade Learning Management System for classes 9–12 with classroom,
+          quiz, live class, attendance, and content management. Spring Boot backend,
+          WebRTC &amp; LiveKit for live sessions, secure and scalable multi-module architecture.
+        </p>
+        <div class="proj-tags">
+          <span class="ptag">Spring Boot</span><span class="ptag">PostgreSQL</span>
+          <span class="ptag">WebRTC</span><span class="ptag">LiveKit</span>
+          <span class="ptag">Docker</span><span class="ptag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="proj-card rv">
+        <div class="proj-card-top">
+          <span class="proj-lang">JavaScript</span>
+          <a href="https://github.com/Hemanth07-70/Smart-Shopping-Assistant" class="proj-gh-link" target="_blank">↗ GitHub</a>
+        </div>
+        <div class="proj-name">Smart Shopping Assistant</div>
+        <div class="proj-type">NLP · Voice · Multilingual</div>
+        <p class="proj-desc">
+          Voice-powered shopping list manager with custom rule-based NLP, multilingual
+          support across 11 languages (Hindi, Telugu &amp; more), smart suggestions,
+          seasonal picks, substitute recommendations, price-filtered voice search,
+          auto-categorization, and a printable bill.
+        </p>
+        <div class="proj-tags">
+          <span class="ptag">React 18</span><span class="ptag">Vite 5</span>
+          <span class="ptag">Web Speech API</span><span class="ptag">NLP</span>
+          <span class="ptag">Multilingual</span>
+        </div>
+      </div>
+
+      <div class="proj-card rv d1">
+        <div class="proj-card-top">
+          <span class="proj-lang">Python</span>
+          <a href="https://github.com/Hemanth07-70/hand-gesture-system" class="proj-gh-link" target="_blank">↗ GitHub</a>
+        </div>
+        <div class="proj-name">Hand Gesture System</div>
+        <div class="proj-type">Computer Vision · Real-time</div>
+        <p class="proj-desc">
+          Real-time hand gesture recognition system using computer vision and deep learning.
+          Detects and classifies gestures for touchless interaction, enabling gesture-based
+          control interfaces with Python and OpenCV.
+        </p>
+        <div class="proj-tags">
+          <span class="ptag">Python</span><span class="ptag">OpenCV</span>
+          <span class="ptag">Deep Learning</span><span class="ptag">Computer Vision</span>
+        </div>
+      </div>
+
+      <div class="proj-card rv d2">
+        <div class="proj-card-top">
+          <span class="proj-lang">JavaScript</span>
+          <a href="https://github.com/Hemanth07-70/offline-vision-assistant" class="proj-gh-link" target="_blank">↗ GitHub</a>
+        </div>
+        <div class="proj-name">Offline Vision Assistant</div>
+        <div class="proj-type">AI · Accessibility · Browser</div>
+        <p class="proj-desc">
+          Fully offline vision assistant that runs locally in the browser with no server
+          or API calls. Provides real-time image analysis and accessibility features,
+          demonstrating client-side AI inference capabilities.
+        </p>
+        <div class="proj-tags">
+          <span class="ptag">JavaScript</span><span class="ptag">WebAssembly</span>
+          <span class="ptag">Offline AI</span><span class="ptag">Accessibility</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section>
-
-<h2>Contact</h2>
-
-<p>Email: ghemanth2005@gmail.com</p>
-<p>Phone: +91 9063986907</p>
-
-<p>
-<a href="https://github.com/Hemanth07-70">GitHub</a>
-</p>
-
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="alt">
+  <div class="wrap">
+    <p class="section-eyebrow">Certifications</p>
+    <h2>Credentials</h2>
+    <div class="cert-list rv">
+      <div class="cert-row">
+        <div class="cert-num">01</div>
+        <div class="cert-ico ci-g">🎓</div>
+        <div class="cert-body">
+          <div class="cert-name">Google AI Professional Certificate</div>
+          <div class="cert-issuer">Coursera · Google</div>
+        </div>
+        <div class="cert-right">
+          <div class="cert-date">Jul 2026</div>
+          <a href="https://www.coursera.org/account/accomplishments/specialization/L69FF5RNQ9MX" class="cert-verify" target="_blank">↗ Verify</a>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-num">02</div>
+        <div class="cert-ico ci-o">☁️</div>
+        <div class="cert-body">
+          <div class="cert-name">OCI 2025 Certified Generative AI Professional</div>
+          <div class="cert-issuer">Oracle Cloud Infrastructure</div>
+        </div>
+        <div class="cert-right">
+          <div class="cert-date">Jul 2025</div>
+          <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=EC0086143865A86EAEABA2E480DBB5B967CA98AE50690D400847563BF7F71D03" class="cert-verify" target="_blank">↗ Verify</a>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-num">03</div>
+        <div class="cert-ico ci-j">🏦</div>
+        <div class="cert-body">
+          <div class="cert-name">Software Engineering Job Simulation</div>
+          <div class="cert-issuer">JPMorgan Chase &amp; Co. · Forage &nbsp;—&nbsp; <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted2)">ID: 68d2c08c45ff19071c7ef0d1</span></div>
+        </div>
+        <div class="cert-right">
+          <div class="cert-date">Sep 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <p class="section-eyebrow">Contact</p>
+    <h2>Get in Touch</h2>
+    <div class="contact-top rv">
+      <div class="contact-lead">
+        <h3>Let's work together.</h3>
+        <p>
+          I'm actively looking for internship and full-time opportunities in software
+          engineering, backend development, and AI/ML. If you have a role or project
+          in mind, I'd love to hear about it.
+        </p>
+      </div>
+      <div>
+        <div class="avail-label">Open to</div>
+        <div class="avail-row">
+          <span class="avail-chip chip-b">SDE Intern</span>
+          <span class="avail-chip chip-b">Full-time SDE</span>
+          <span class="avail-chip chip-g">AI/ML Engineer</span>
+          <span class="avail-chip chip-g">Backend Engineer</span>
+          <span class="avail-chip chip-a">Open Source</span>
+          <span class="avail-chip chip-a">Research</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-items rv d1">
+      <a href="mailto:ghemanth2005@gmail.com" class="ci">
+        <div class="ci-icon">✉</div>
+        <div><div class="ci-l">Email</div><div class="ci-v">ghemanth2005@gmail.com</div></div>
+      </a>
+      <a href="tel:+919063986907" class="ci">
+        <div class="ci-icon">✆</div>
+        <div><div class="ci-l">Phone</div><div class="ci-v">+91 9063986907</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/hemanth-srinivas-chowdary-7b7ab728a" class="ci" target="_blank">
+        <div class="ci-icon">in</div>
+        <div><div class="ci-l">LinkedIn</div><div class="ci-v">hemanth-srinivas-chowdary</div></div>
+      </a>
+      <a href="https://github.com/Hemanth07-70" class="ci" target="_blank">
+        <div class="ci-icon">gh</div>
+        <div><div class="ci-l">GitHub</div><div class="ci-v">Hemanth07-70</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-
-<p>© 2026 Hemanth Chowdary</p>
-
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 Gurram Hemanth Srinivas Chowdary</p>
+    <div class="footer-links">
+      <a href="https://github.com/Hemanth07-70" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/hemanth-srinivas-chowdary-7b7ab728a" target="_blank">LinkedIn</a>
+      <a href="mailto:ghemanth2005@gmail.com">Email</a>
+    </div>
+  </div>
 </footer>
 
+<script>
+  const obs = new IntersectionObserver(
+    es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
 </body>
-
 </html>
